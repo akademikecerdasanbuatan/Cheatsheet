@@ -22,7 +22,7 @@ python3 - <<'PY'
 import os
 import zlib
 
-for root, dirs, files in os.walk("app_extracted"):
+for root, dirs, files in os.walk("extracted_apks"):
     for name in files:
         path = os.path.join(root, name)
 
