@@ -34,3 +34,8 @@ for root, dirs, files in os.walk("extracted_apks"):
         if crc_hex.lower().endswith("614c"):
             print(f"[FOUND] {crc_hex} | {path}")
 PY
+
+
+
+## 
+sqlite3 -header -column contacts2.db "select _id, number, name, datetime(date/1000,'unixepoch','localtime') as waktu, duration, type from calls order by date;"
