@@ -39,3 +39,5 @@ PY
 
 ## 
 sqlite3 -header -column contacts2.db "select _id, number, name, datetime(date/1000,'unixepoch','localtime') as waktu, duration, type from calls order by date;"
+
+adb shell su -c 'for f in $(find /data /sdcard -name "*.db" 2>/dev/null); do sqlite3 "$f" ".tables" 2>/dev/null | grep -qw calls && echo "$f"; done'
