@@ -1,0 +1,8 @@
+for pkg in $(adb shell pm list packages | cut -d: -f2 | tr -d '\r'); do
+    mkdir -p "extracted_apks/$pkg"
+
+    adb shell pm path "$pkg" | tr -d '\r' | while read -r path; do
+        apk_path="${path#package:}"
+        adb pull "$apk_path" "extracted_apks/$pkg/"
+    done
+done
