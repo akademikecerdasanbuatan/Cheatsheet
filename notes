@@ -1,3 +1,22 @@
+$acl = Get-DomainObjectAcl -Identity Amelie -ResolveGUIDs |
+Where-Object {$_.ActiveDirectoryRights -match "WriteDacl"}
+
+$acl | ForEach-Object {
+    $sid = New-Object System.Security.Principal.SecurityIdentifier($_.SecurityIdentifier)
+    $sid.Translate([System.Security.Principal.NTAccount]).Value
+}
+
+
+$acl | ForEach-Object {
+    $_.SecurityIdentifier.Value
+}
+
+
+
+
+
+
+
 for pkg in $(adb shell pm list packages | cut -d: -f2 | tr -d '\r'); do
     mkdir -p "extracted_apks/$pkg"
 
