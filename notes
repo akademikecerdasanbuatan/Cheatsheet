@@ -49,3 +49,7 @@ Get-Command Get-DomainObjectAcl
 Get-DomainObjectAcl -Identity Amelie -ResolveGUIDs |
 Where-Object {$_.ActiveDirectoryRights -match "WriteDacl"} |
 Select-Object SecurityIdentifier, ActiveDirectoryRights, ObjectDN
+
+$acl | Where-Object {
+    $_.ActiveDirectoryRights.ToString() -match "WriteDacl"
+} | Select-Object SecurityIdentifier, ActiveDirectoryRights
