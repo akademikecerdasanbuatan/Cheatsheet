@@ -1,4 +1,4 @@
-# Cheatsheet
+# CEH v13 AI Practical Exam Cheatsheet
 
 > Subnet lab: `10.10.55.0/24` · Web: `192.168.44.0/24` · Mesin: **EH Workstation-1** (Parrot) & **EH Workstation-2** (Windows 11)
 > Ganti `<TIP>` = Target IP, `<SUBNET>` = `10.10.55.0/24`
